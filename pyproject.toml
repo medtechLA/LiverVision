@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "livervision-paper"
+version = "0.1.0"
+description = "Generator, RGB segmentation and evaluation workflow for the LiverVision paper"
+requires-python = ">=3.10"
+dependencies = ["numpy", "Pillow"]
+
+[project.scripts]
+livervision = "livervision.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["livervision*", "third_party*"]
+
+[tool.setuptools.package-data]
+livervision = ["presets/*.json"]
+"third_party" = ["README.md", "LICENSES.txt"]
+"third_party.adc" = ["models/*.yaml"]
+"third_party.siamese" = ["models/*.yaml", "LICENSE"]

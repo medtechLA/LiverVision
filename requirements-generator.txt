@@ -1,0 +1,26 @@
+# Executed generator stack. Install in a separate environment from nnU-Net.
+torch==2.10.0
+torchvision==0.25.0
+pytorch-lightning==2.6.1
+diffusers==0.37.1
+transformers==5.9.0
+accelerate==1.13.0
+torchmetrics==1.9.0
+torch-fidelity==0.4.0
+dreamsim==0.2.1
+albumentations==2.0.8
+omegaconf==2.3.0
+einops==0.8.2
+kornia==0.8.3
+timm==1.0.27
+ftfy==6.3.1
+opencv-python-headless==4.13.0.92
+numpy==2.4.6
+Pillow==12.2.0
+scipy==1.17.1
+safetensors==0.7.0
+open_clip_torch==3.3.0
+huggingface_hub==1.18.0
+peft==0.19.1
+tokenizers==0.22.2
+lpips==0.1.4

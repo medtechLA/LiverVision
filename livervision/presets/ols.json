@@ -1,0 +1,155 @@
+{
+  "dataset": "ols",
+  "shared": {
+    "seed": 42,
+    "eval_resolution": 256,
+    "kid_subset_size": 50,
+    "kid_subsets": 50,
+    "eval_originals_only": true,
+    "prompt": "laparoscopic view of a human liver, high-quality medical photography, realistic surgical lighting, glistening organic surface, detailed tissue texture, 8k resolution",
+    "val_gen_amount": 150
+  },
+  "models": {
+    "siamese": {
+      "settings": {
+        "max_steps": 20000,
+        "lr": 1e-05,
+        "lr_schedule": "cosine",
+        "eval_every": 2000,
+        "early_stop_patience": 4,
+        "save_last": true,
+        "train_batch_size": 1,
+        "train_resolution": 384,
+        "ddim_steps": 50,
+        "guidance_scale": 9.0,
+        "controlnet_conditioning_scale": 1.0,
+        "negative_prompt": "",
+        "snr_gamma": null,
+        "sd_locked": false,
+        "unlock_last_n": 0,
+        "train_mask_cn": true,
+        "train_image_cn": true,
+        "loss_weight_mask": 1.0,
+        "loss_weight_image": 1.0,
+        "loss_weight_distill": 1.0,
+        "control_weight_mask": 1.0,
+        "control_weight_image": 1.0,
+        "decoder_lr_scale": 0.1,
+        "ddim_eta": 0.0,
+        "start_ckpt": "${weights}/siamese/control_sd15.ckpt",
+        "model_config_yaml": "${package}/third_party/siamese/models/cldm_v15.yaml",
+        "sdcn_train_controlnet": false
+      },
+      "fold_overrides": {},
+      "source_config_hashes": {
+        "0": "dd0edcd2da4c",
+        "1": "dd0edcd2da4c",
+        "2": "dd0edcd2da4c",
+        "3": "dd0edcd2da4c",
+        "4": "dd0edcd2da4c"
+      }
+    },
+    "adc": {
+      "settings": {
+        "max_steps": 80000,
+        "lr": 1e-05,
+        "lr_schedule": "constant",
+        "eval_every": 2000,
+        "early_stop_patience": 4,
+        "save_last": true,
+        "train_batch_size": 1,
+        "train_resolution": 384,
+        "ddim_steps": 50,
+        "guidance_scale": 9.0,
+        "controlnet_conditioning_scale": 1.0,
+        "negative_prompt": "",
+        "snr_gamma": null,
+        "sd_locked": true,
+        "unlock_last_n": 0,
+        "train_mask_cn": true,
+        "train_image_cn": true,
+        "loss_weight_mask": 1.0,
+        "loss_weight_image": 1.0,
+        "loss_weight_distill": 1.0,
+        "control_weight_mask": 1.0,
+        "control_weight_image": 1.0,
+        "decoder_lr_scale": 0.1,
+        "ddim_eta": 0.0,
+        "start_ckpt": "${weights}/adc/control_sd15.ckpt",
+        "model_config_yaml": "${package}/third_party/adc/models/cldm_v15.yaml",
+        "sdcn_train_controlnet": false
+      },
+      "fold_overrides": {
+        "1": {
+          "max_steps": 20000
+        }
+      },
+      "source_config_hashes": {
+        "0": "df6ff2280038",
+        "1": "7695945c8cda",
+        "2": "df6ff2280038",
+        "3": "df6ff2280038",
+        "4": "df6ff2280038"
+      }
+    },
+    "sdcn": {
+      "settings": {
+        "max_steps": 20000,
+        "lr": 1e-05,
+        "lr_schedule": "constant",
+        "eval_every": 2000,
+        "early_stop_patience": 4,
+        "save_last": true,
+        "train_batch_size": 4,
+        "train_resolution": 512,
+        "ddim_steps": 50,
+        "guidance_scale": 7.0,
+        "controlnet_conditioning_scale": 1.0,
+        "negative_prompt": "illustration, 3d render, cartoon, plastic, glossy, smooth, CGI, drawing, blurry, blood",
+        "snr_gamma": null,
+        "sd_locked": true,
+        "unlock_last_n": 0,
+        "train_mask_cn": true,
+        "train_image_cn": true,
+        "loss_weight_mask": 1.0,
+        "loss_weight_image": 1.0,
+        "loss_weight_distill": 1.0,
+        "control_weight_mask": 1.0,
+        "control_weight_image": 1.0,
+        "decoder_lr_scale": 0.1,
+        "ddim_eta": 0.0,
+        "start_ckpt": null,
+        "model_config_yaml": null,
+        "sdcn_train_controlnet": true
+      },
+      "fold_overrides": {},
+      "source_config_hashes": {
+        "0": "ab3e2d70d594",
+        "1": "ab3e2d70d594",
+        "2": "ab3e2d70d594",
+        "3": "ab3e2d70d594",
+        "4": "ab3e2d70d594"
+      }
+    }
+  },
+  "segmentation": {
+    "epochs": 300,
+    "batch_size": 22,
+    "batches_per_epoch": 250,
+    "monitor_batches_per_epoch": 50,
+    "seed": 42,
+    "nsd_tolerance_pixels": 2,
+    "planning": "real_only_shared_per_fold",
+    "patch_size": [
+      384,
+      384
+    ]
+  },
+  "masks": {
+    "method": "procedural",
+    "conditioning_resolution": 256,
+    "saved_resolution": 360,
+    "seed": 42,
+    "fitting_resolution": 360
+  }
+}

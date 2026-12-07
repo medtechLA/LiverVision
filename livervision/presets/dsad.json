@@ -1,0 +1,178 @@
+{
+  "dataset": "dsad",
+  "shared": {
+    "seed": 42,
+    "eval_resolution": 256,
+    "kid_subset_size": 50,
+    "kid_subsets": 50,
+    "eval_originals_only": true,
+    "prompt": "laparoscopic view of a human liver, high-quality medical photography, realistic surgical lighting, glistening organic surface, detailed tissue texture, 8k resolution",
+    "val_gen_amount": 150
+  },
+  "models": {
+    "siamese": {
+      "settings": {
+        "max_steps": 20000,
+        "lr": 1e-05,
+        "lr_schedule": "cosine",
+        "eval_every": 2000,
+        "early_stop_patience": 4,
+        "save_last": true,
+        "train_batch_size": 1,
+        "train_resolution": 384,
+        "ddim_steps": 50,
+        "guidance_scale": 9.0,
+        "controlnet_conditioning_scale": 1.0,
+        "negative_prompt": "",
+        "snr_gamma": null,
+        "sd_locked": false,
+        "unlock_last_n": 0,
+        "train_mask_cn": true,
+        "train_image_cn": true,
+        "loss_weight_mask": 1.0,
+        "loss_weight_image": 1.0,
+        "loss_weight_distill": 1.0,
+        "control_weight_mask": 1.0,
+        "control_weight_image": 1.0,
+        "decoder_lr_scale": 0.1,
+        "ddim_eta": 0.0,
+        "start_ckpt": "${weights}/siamese/control_sd15.ckpt",
+        "model_config_yaml": "${package}/third_party/siamese/models/cldm_v15.yaml",
+        "sdcn_train_controlnet": false
+      },
+      "fold_overrides": {},
+      "source_config_hashes": {
+        "0": "c67823e49f70",
+        "1": "c67823e49f70",
+        "2": "c67823e49f70",
+        "3": "c67823e49f70",
+        "4": "c67823e49f70"
+      }
+    },
+    "adc": {
+      "settings": {
+        "max_steps": 20000,
+        "lr": 1e-05,
+        "lr_schedule": "constant",
+        "eval_every": 2000,
+        "early_stop_patience": 4,
+        "save_last": true,
+        "train_batch_size": 1,
+        "train_resolution": 384,
+        "ddim_steps": 50,
+        "guidance_scale": 9.0,
+        "controlnet_conditioning_scale": 1.0,
+        "negative_prompt": "",
+        "snr_gamma": null,
+        "sd_locked": true,
+        "unlock_last_n": 0,
+        "train_mask_cn": true,
+        "train_image_cn": true,
+        "loss_weight_mask": 1.0,
+        "loss_weight_image": 1.0,
+        "loss_weight_distill": 1.0,
+        "control_weight_mask": 1.0,
+        "control_weight_image": 1.0,
+        "decoder_lr_scale": 0.1,
+        "ddim_eta": 0.0,
+        "start_ckpt": "${weights}/adc/control_sd15.ckpt",
+        "model_config_yaml": "${package}/third_party/adc/models/cldm_v15.yaml",
+        "sdcn_train_controlnet": false
+      },
+      "fold_overrides": {
+        "1": {
+          "max_steps": 80000
+        },
+        "2": {
+          "max_steps": 80000
+        },
+        "3": {
+          "max_steps": 80000
+        },
+        "4": {
+          "max_steps": 80000
+        }
+      },
+      "source_config_hashes": {
+        "0": "785b24334616",
+        "1": "46168edf3950",
+        "2": "46168edf3950",
+        "3": "46168edf3950",
+        "4": "46168edf3950"
+      }
+    },
+    "sdcn": {
+      "settings": {
+        "control_weight_image": 1.0,
+        "control_weight_mask": 1.0,
+        "controlnet_conditioning_scale": 1.5,
+        "ddim_eta": 0.0,
+        "ddim_steps": 50,
+        "decoder_lr_scale": 0.1,
+        "early_stop_patience": 4,
+        "eval_every": 2000,
+        "guidance_scale": 7.0,
+        "loss_weight_distill": 1.0,
+        "loss_weight_image": 1.0,
+        "loss_weight_mask": 1.0,
+        "lr": 1e-05,
+        "lr_schedule": "constant",
+        "max_steps": 20000,
+        "model_config_yaml": null,
+        "negative_prompt": "illustration, 3d render, cartoon, plastic, glossy, smooth, CGI, drawing, blurry, blood",
+        "save_last": true,
+        "sd_locked": true,
+        "sdcn_train_controlnet": true,
+        "snr_gamma": null,
+        "start_ckpt": null,
+        "train_batch_size": 4,
+        "train_image_cn": true,
+        "train_mask_cn": true,
+        "train_resolution": 512,
+        "unlock_last_n": 0
+      },
+      "fold_overrides": {},
+      "source_config_hashes": {
+        "0": "fea3019a5040",
+        "1": "fea3019a5040",
+        "2": "fea3019a5040",
+        "3": "fea3019a5040",
+        "4": "fea3019a5040"
+      }
+    }
+  },
+  "segmentation": {
+    "epochs": 300,
+    "batch_size": 14,
+    "batches_per_epoch": 250,
+    "monitor_batches_per_epoch": 50,
+    "seed": 42,
+    "nsd_tolerance_pixels": 2,
+    "planning": "real_only_shared_per_fold",
+    "patch_size": [
+      512,
+      448
+    ]
+  },
+  "masks": {
+    "method": "deformation",
+    "conditioning_resolution": 512,
+    "saved_resolution": 512,
+    "seed": 0,
+    "fitting_resolution": null,
+    "deformation_params": {
+      "flip_p": 0.0,
+      "rot_deg": 12.0,
+      "scale_range": [
+        0.85,
+        1.15
+      ],
+      "shift_frac": 0.04,
+      "elastic_alpha": 18.0,
+      "elastic_sigma": 14.0,
+      "min_area_frac": 0.004,
+      "max_attempts": 6,
+      "reject_border_touch": true
+    }
+  }
+}

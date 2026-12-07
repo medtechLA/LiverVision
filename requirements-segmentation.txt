@@ -1,0 +1,11 @@
+# Install torch==2.4.0 and torchvision==0.19.0 from the PyTorch cu118 index first.
+nnunetv2==2.7.0
+dynamic_network_architectures==0.4.3
+batchgenerators==0.25.2
+batchgeneratorsv2==0.3.2
+blosc2==4.3.3
+numpy==2.4.6
+Pillow==12.2.0
+scipy==1.17.1
+scikit-image==0.26.0
+SimpleITK==2.5.5
