@@ -18,6 +18,7 @@ opencv-python-headless==4.13.0.92
 numpy==2.4.6
 Pillow==12.2.0
 scipy==1.17.1
+scikit-learn==1.9.0
 safetensors==0.7.0
 open_clip_torch==3.3.0
 huggingface_hub==1.18.0
